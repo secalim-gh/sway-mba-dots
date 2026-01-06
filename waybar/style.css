@@ -1,0 +1,41 @@
+* {
+    font-family: Maple Mono NF;
+    font-size: 12;
+    font-weight: 900;
+    padding-left: 2px;
+    padding-right: 2px;
+    background: transparent;
+}
+
+window#waybar {
+    background-color: rgba(28, 27, 37, 0.85);
+    color: #FFA69E;
+    padding: 0px;
+}
+
+#workspaces button {
+  padding: 0 6px;
+  color: #FFA69E;
+  background: transparent;
+}
+
+#workspaces button.focused {
+  background: #171135;   /* nice highlight color */
+  color: #DA6AAE;        /* text color contrast */
+  font-weight: bold;
+}
+
+tooltip {
+    background-color: rgba(28, 27, 37, 0.95);
+}
+
+#tray menu {
+    background-color: rgba(28, 27, 37, 0.95);
+    border: 2px solid #ffa69e;
+    color: #d8cab8;
+}
+
+#tray menu menuitem:hover {
+    background-color: #aa4465;
+    color: #efefef;
+}

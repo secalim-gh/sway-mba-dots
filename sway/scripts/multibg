@@ -1,0 +1,3 @@
+#!/bin/bash
+pkill swaybg
+~/.cargo/bin/multibg-wayland ~/.local/wallpapers

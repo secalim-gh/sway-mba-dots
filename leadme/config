@@ -1,0 +1,4 @@
+t=ghostty
+nv=ghostty -e nvim .
+sc=ghostty -e nvim ~/.config/sway
+of=firefox

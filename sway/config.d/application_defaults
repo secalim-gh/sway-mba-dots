@@ -1,0 +1,3 @@
+for_window [app_id="ghostty" title="nmtui-connect-bar"] floating enable, move position right 
+for_window [app_id="ghostty" title="nmtui-bar"] floating enable, move position right 
+

@@ -1,0 +1,142 @@
+{
+  "layer": "top",
+  "position": "top",
+  "spacing": 0,
+  "margin-top": 0,
+  "margin-bottom": 0,
+  "margin-right": 0,
+  "margin-left": 0,
+  "padding": 0,
+  "height": 10,
+
+  "modules-left": ["sway/workspaces", "sway/mode"],
+  "modules-center": ["idle_inhibitor", "clock", "custom/colorpicker"],
+  "modules-right": ["tray", "sway/language", "backlight", "cpu", "memory", "bluetooth", "network", "pulseaudio", "battery", "custom/power"],
+
+  "sway/workspaces": {
+    "all-outputs": false,
+	  "tooltip": false
+  },
+
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "󰅶 ",
+      "deactivated": "󰾪 "
+    },
+    "tooltip-format-activated": "Idle Inhibitor On",
+    "tooltip-format-deactivated": "Idle Inhibitor Off"
+  },
+
+  "clock": {
+  	"format": "{:%H:%M}",
+      "calendar": {
+        "format": {
+          "today": "<span color='#ff6699'><b><u>{}</u></b></span>"
+        }
+      },
+    "tooltip-format": "{:%A %d\n{calendar}}"
+  },
+
+  "custom/colorpicker": {
+	  "format": "󰌁 ",
+	  "on-click": "hyprpicker",
+	  "tooltip": false
+  },
+
+  "tray": {
+    "icon-size": 18,
+	  "spacing": 10,
+	  "tooltip": false
+  },
+
+  "sway/language": {
+    "format": "{} ",
+    "tooltip": false
+  },
+
+  "backlight": {
+    "format": "  {icon}",
+    "format-icons": ["󰄰 ", "󰪞 ", "󰪟 ", "󰪠 ", "󰪡 ", "󰪢 ", "󰪣 ", "󰪤 ", "󰪥 "],
+    "tooltip-format": "Backlight (Scroll): {percent:}%",
+    "on-scroll-down": "brightnessctl -c backlight set 5%-",
+    "on-scroll-up": "brightnessctl -c backlight set +5%"
+  },
+
+  "cpu": {
+    "interval": 5,
+    "format": "{usage:>2}%   ",
+    "states": {
+      "warning": 70,
+      "critical": 90
+    },
+    "on-click": "ghostty -e btop"
+  },
+
+  "memory": {
+    "interval": 5,
+    "format": "{:>2}%  ",
+    "on-click": "ghostty -e btop",
+    "states": {
+        "warning": 70,
+        "critical": 90
+    }
+  },
+
+  "bluetooth": {
+    "markup": "pango",
+    "format": "<span font_desc='12' font_weight='900'> 󰂱 </span>",
+    "format-disabled": "<span font_desc='12' font_weight='900'> 󰂲 </span>",
+    "format-connected": " 󰥰  {num_connections}",
+    "tooltip-format": "󰂱  {device_alias}",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-disabled": "  Disabled",
+    "tooltip-format-enumerate-connected": "  {device_alias}  󰂄  {device_battery_percentage}%",
+    "tooltip": true,
+    "on-click": ".config/sway/scripts/bluetooth.sh",
+    "on-click-right": "blueman-manager"
+  },
+
+  "network": {
+  	"format-wifi": "<span font_desc='8' font_weight='900'>{bandwidthDownBits:>4} </span>" ,
+	  "format-ethernet": "<span font_desc='8' font_weight='900'>{bandwidthDownBits:>4}</span> 󰈀  ",
+	  "format-disconnected": "No Network󰤮 ",
+	  "format-disabled": "Disabled󰤮 ",
+	  "interval": 5,
+	  "tooltip-format": "{ifname}\n{ipaddr}/{cidr}\n󰶣{bandwidthUpBits}",
+    "tooltip-format-wifi": "{essid}\n{ipaddr}\n󰶣{bandwidthUpBits}",
+    "on-click": "ghostty --title=nmtui-bar -e nmtui",
+    "on-click-right": "ghostty --title=nmtui-connect-bar -e nmtui-connect"
+  },
+
+  "pulseaudio": {
+    "scroll-step": 5,
+    "max-volume": 100,
+    "format": "{volume:>3}{icon}",
+    "format-bluetooth": "{icon} {volume}%",
+    "format-icons": [
+      " ",
+      " ",
+      " "
+    ],
+    "nospacing": 1,
+    "format-muted": "    ",
+    "on-click": "pavucontrol",
+    "tooltip": false
+  },
+
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon}{capacity}%",
+    "format-icons": [" ", " ", " ", " ", " "]
+  },
+
+  "custom/power": {
+    "format":" ⏻ ",
+    "on-click": "exec ~/.config/sway/scripts/power_menu.sh",
+    "tooltip": false
+  },
+}

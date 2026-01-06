@@ -1,0 +1,3 @@
+exec_always --no-startup-id sh -c 'WORKSPACES=$(find "$HOME/.local/wallpapers/eDP-1" -maxdepth 1 -type f | wc -l); echo "$WORKSPACES" > "$HOME/.cache/dircount"'
+exec --no-startup-id leadme -s
+
